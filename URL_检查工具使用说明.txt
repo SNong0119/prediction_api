@@ -1,0 +1,64 @@
+URL内容检查工具使用说明
+========================
+
+这个工具可以帮您检查一个URL是否包含文件，而不需要下载它。
+
+工具文件：
+--------
+1. check_url_content.py      - 命令行版本
+2. check_url_interactive.py  - 交互式版本
+
+使用方法：
+--------
+
+方法一：命令行版本
+python3 check_url_content.py <URL>
+
+示例：
+python3 check_url_content.py https://example.com/file.pdf
+python3 check_url_content.py https://httpbin.org/image/png
+
+方法二：交互式版本
+python3 check_url_interactive.py
+
+然后按提示输入URL，可以连续检查多个URL。
+
+工具原理：
+--------
+- 使用HTTP HEAD请求获取响应头信息（不下载文件内容）
+- 分析Content-Type头部信息
+- 检查Content-Disposition头部
+- 分析URL路径和文件扩展名
+- 根据多个因素综合判断是否为文件
+
+支持检测的文件类型：
+----------------
+- 文档：PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX
+- 图片：JPG, PNG, GIF, BMP, SVG, WEBP
+- 视频：MP4, AVI, MOV, WMV, FLV, WEBM
+- 音频：MP3, WAV, OGG, FLAC, AAC
+- 压缩包：ZIP, RAR, 7Z, TAR, GZ, BZ2
+- 可执行文件：EXE, MSI, DMG, PKG, DEB, RPM
+- 代码文件：PY, JS, CSS, HTML, PHP, JAVA, CPP, C
+- 其他常见文件类型
+
+输出信息：
+--------
+- URL状态码
+- Content-Type（内容类型）
+- Content-Length（文件大小）
+- Content-Disposition（内容处置）
+- URL路径和文件名
+- 最终判断结果：是否为文件
+
+注意事项：
+--------
+- 某些网站可能不支持HEAD请求
+- 动态生成的文件可能无法准确判断
+- 需要网络连接
+- 工具基于HTTP响应头分析，准确率较高但不是100%
+
+如有问题，请检查：
+- 网络连接是否正常
+- URL格式是否正确
+- 目标网站是否可访问
